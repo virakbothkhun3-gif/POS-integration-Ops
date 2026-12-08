@@ -1,0 +1,1134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Kantumruy Pro", -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Kantumruy Pro", -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* =========================================================
+   Liquid Glass Design System — Light Frost & Dark Ambient
+   ========================================================= */
+:root {
+  color-scheme: light;
+
+  /* Liquid Glass Core Tokens (Light Frost Mode) */
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-bg-hover: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-highlight-top: rgba(255, 255, 255, 0.95);
+  --glass-highlight-bottom: rgba(15, 23, 42, 0.08);
+  --text-primary: #141416;
+  --text-secondary: rgba(20, 20, 22, 0.72);
+  --accent-blue: #0a84ff;
+  --accent-green: #248a3d;
+  --accent-red: #d70015;
+
+  /* Ambient Canvas */
+  --ambient-bg-color: #eaf0f8;
+  --ambient-bg-image:
+    radial-gradient(circle at 15% 20%, rgba(10, 132, 255, 0.18), transparent 42%),
+    radial-gradient(circle at 85% 30%, rgba(191, 90, 242, 0.14), transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(48, 209, 88, 0.12), transparent 46%);
+
+  /* Glass Surface Variants */
+  --glass-chrome-bg: rgba(244, 248, 255, 0.68);
+  --glass-modal-bg: rgba(247, 250, 255, 0.88);
+  --glass-well-bg: rgba(15, 23, 42, 0.045);
+  --glass-well-deep-bg: rgba(15, 23, 42, 0.075);
+  --glass-input-bg: rgba(255, 255, 255, 0.54);
+  --glass-input-border: rgba(15, 23, 42, 0.14);
+  --glass-input-focus-bg: rgba(255, 255, 255, 0.88);
+  --glass-input-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.07);
+  --glass-active-bg: #141416;
+  --glass-active-fg: #ffffff;
+  --glass-active-shadow: 0 6px 18px rgba(20, 20, 22, 0.22);
+  --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
+  --glass-shadow-hover: 0 16px 38px rgba(15, 23, 42, 0.15);
+  --glass-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --glass-modal-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+
+  /* Semantic Workspace Tokens */
+  --bg: #eaf0f8;
+  --bg-2: #e3ebf6;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-2: rgba(15, 23, 42, 0.05);
+  --line: rgba(15, 23, 42, 0.10);
+  --line-strong: rgba(15, 23, 42, 0.18);
+  --text: #141416;
+  --text-2: #3a3f4a;
+  --text-3: #575e6c;
+  --placeholder: #7a8394;
+  --brand: #0071e3;
+  --brand-hover: #0a84ff;
+  --brand-soft: rgba(10, 132, 255, 0.12);
+  --brand-glow: rgba(10, 132, 255, 0.36);
+  --on-brand: #ffffff;
+  --ok: #248a3d;
+  --ok-text: #1c7432;
+  --wait: #b45309;
+  --accent: #d70015;
+  --accent-glow: rgba(215, 0, 21, 0.32);
+  --off: #64748b;
+  --select-option-bg: #f4f7fc;
+  --select-option-fg: #141416;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Liquid Glass Core Tokens (Ambient Dark Mode) */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-bg-hover: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-highlight-top: rgba(255, 255, 255, 0.45);
+  --glass-highlight-bottom: rgba(255, 255, 255, 0.15);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --accent-blue: #0a84ff;
+  --accent-green: #30d158;
+  --accent-red: #ff453a;
+
+  /* Ambient Dark Background so Frosted Blur Shines Through */
+  --ambient-bg-color: #141416;
+  --ambient-bg-image:
+    radial-gradient(circle at 15% 20%, rgba(10, 132, 255, 0.22), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(191, 90, 242, 0.18), transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(48, 209, 88, 0.14), transparent 45%);
+
+  /* Glass Surface Variants */
+  --glass-chrome-bg: rgba(20, 20, 24, 0.58);
+  --glass-modal-bg: rgba(24, 24, 29, 0.82);
+  --glass-well-bg: rgba(0, 0, 0, 0.22);
+  --glass-well-deep-bg: rgba(0, 0, 0, 0.34);
+  --glass-input-bg: rgba(0, 0, 0, 0.22);
+  --glass-input-border: rgba(255, 255, 255, 0.16);
+  --glass-input-focus-bg: rgba(255, 255, 255, 0.12);
+  --glass-input-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+  --glass-active-bg: #ffffff;
+  --glass-active-fg: #141416;
+  --glass-active-shadow: 0 4px 16px rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --glass-shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --glass-shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
+  --glass-modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.56);
+
+  /* Semantic Workspace Tokens */
+  --bg: #141416;
+  --bg-2: #141416;
+  --surface: rgba(255, 255, 255, 0.12);
+  --surface-2: rgba(0, 0, 0, 0.22);
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.80);
+  --text-3: rgba(255, 255, 255, 0.66);
+  --placeholder: rgba(255, 255, 255, 0.48);
+  --brand: #0a84ff;
+  --brand-hover: #389bff;
+  --brand-soft: rgba(10, 132, 255, 0.20);
+  --brand-glow: rgba(10, 132, 255, 0.45);
+  --on-brand: #ffffff;
+  --ok: #30d158;
+  --ok-text: #4cd964;
+  --wait: #ffd60a;
+  --accent: #ff453a;
+  --accent-glow: rgba(255, 69, 58, 0.42);
+  --off: rgba(255, 255, 255, 0.56);
+  --select-option-bg: #1c1c21;
+  --select-option-fg: #ffffff;
+}
+
+/* =========================================================
+   Christmas Seasonal Mode — Frosted Pine & Crimson Glass
+   ========================================================= */
+.christmas {
+  --ambient-bg-color: #e6eef7;
+  --ambient-bg-image:
+    radial-gradient(circle at 15% 20%, rgba(185, 43, 52, 0.16), transparent 42%),
+    radial-gradient(circle at 85% 28%, rgba(31, 122, 90, 0.16), transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(194, 138, 46, 0.14), transparent 46%);
+  --brand: #b92b34;
+  --brand-hover: #d43f49;
+  --brand-soft: rgba(185, 43, 52, 0.14);
+  --brand-glow: rgba(185, 43, 52, 0.36);
+  --ok: #1f7a5a;
+  --ok-text: #16654a;
+  --festive-gold: #c28a2e;
+}
+
+.dark.christmas {
+  --ambient-bg-color: #121820;
+  --ambient-bg-image:
+    radial-gradient(circle at 15% 20%, rgba(224, 79, 89, 0.22), transparent 42%),
+    radial-gradient(circle at 85% 28%, rgba(52, 211, 153, 0.16), transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(240, 198, 104, 0.14), transparent 46%);
+  --brand: #e04f59;
+  --brand-hover: #f06b74;
+  --brand-soft: rgba(224, 79, 89, 0.22);
+  --brand-glow: rgba(224, 79, 89, 0.45);
+  --ok: #34d399;
+  --ok-text: #6ee7b7;
+  --festive-gold: #f0c668;
+}
+
+.christmas .neu-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--ok) 0%,
+    var(--brand) 25%,
+    var(--festive-gold) 50%,
+    var(--ok) 75%,
+    var(--brand) 100%
+  );
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Water Festival (Bon Om Touk) — River Lantern Liquid Glass
+   ========================================================= */
+.water-festival {
+  --ambient-bg-color: #f0ece3;
+  --ambient-bg-image:
+    radial-gradient(circle at 15% 20%, rgba(212, 148, 42, 0.18), transparent 42%),
+    radial-gradient(circle at 85% 30%, rgba(15, 118, 110, 0.15), transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(192, 57, 91, 0.13), transparent 46%);
+  --brand: #9e6312;
+  --brand-hover: #bd7b1c;
+  --brand-soft: rgba(158, 99, 18, 0.14);
+  --brand-glow: rgba(158, 99, 18, 0.36);
+  --ok: #0f766e;
+  --ok-text: #115e59;
+  --festive-gold: #d4942a;
+  --festive-lotus: #c0395b;
+}
+
+.dark.water-festival {
+  --ambient-bg-color: #111722;
+  --ambient-bg-image:
+    radial-gradient(circle at 15% 20%, rgba(229, 169, 60, 0.22), transparent 42%),
+    radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.16), transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(244, 114, 146, 0.15), transparent 46%);
+  --brand: #e5a93c;
+  --brand-hover: #f2be5b;
+  --brand-soft: rgba(229, 169, 60, 0.2);
+  --brand-glow: rgba(229, 169, 60, 0.44);
+  --on-brand: #141416;
+  --ok: #2dd4bf;
+  --ok-text: #5eead4;
+  --festive-gold: #f2be5b;
+  --festive-lotus: #f47292;
+}
+
+.water-festival .neu-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--ok) 0%,
+    var(--festive-gold) 33%,
+    var(--festive-lotus) 66%,
+    var(--ok) 100%
+  );
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+/* =========================================================
+   GTA VI Season — Vice City Sunset Liquid Glass
+   ========================================================= */
+.gta-vi {
+  --ambient-bg-color: #f3eaf0;
+  --ambient-bg-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 126, 95, 0.19), transparent 42%),
+    radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.17), transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.14), transparent 46%);
+  --brand: #c42368;
+  --brand-hover: #e03c7f;
+  --brand-soft: rgba(196, 35, 104, 0.14);
+  --brand-glow: rgba(196, 35, 104, 0.38);
+  --ok: #0d9488;
+  --ok-text: #0f766e;
+  --vice-sunset: #ff7e5f;
+  --vice-violet: #8b5cf6;
+  --vice-cyan: #06b6d4;
+}
+
+.dark.gta-vi {
+  --ambient-bg-color: #161121;
+  --ambient-bg-image:
+    radial-gradient(circle at 15% 20%, rgba(244, 63, 133, 0.24), transparent 42%),
+    radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.2), transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.15), transparent 46%);
+  --brand: #f43f85;
+  --brand-hover: #fb6b9f;
+  --brand-soft: rgba(244, 63, 133, 0.22);
+  --brand-glow: rgba(244, 63, 133, 0.45);
+  --ok: #22d3ee;
+  --ok-text: #67e8f9;
+  --vice-sunset: #fb923c;
+  --vice-violet: #a855f7;
+  --vice-cyan: #22d3ee;
+}
+
+.gta-vi .neu-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--vice-sunset) 0%,
+    var(--brand) 36%,
+    var(--vice-violet) 70%,
+    var(--vice-cyan) 100%
+  );
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--ambient-bg-color);
+}
+
+body {
+  margin: 0;
+  min-height: var(--tg-viewport-stable-height, 100vh);
+  font-family: var(--font-sans);
+  color: var(--text);
+  background-color: var(--ambient-bg-color);
+  background-image: var(--ambient-bg-image);
+  background-attachment: fixed;
+  background-size: cover;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  transition: background-color 0.3s ease, color 0.25s ease;
+}
+
+/* Native <select> option contrast in Dark & Light Liquid Glass */
+select option,
+select optgroup {
+  background-color: var(--select-option-bg);
+  color: var(--select-option-fg);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Liquid Glass Core Primitives (Direct Classes + App Aliases)
+   ========================================================= */
+.liquid-glass,
+.neu-card,
+.neu-card-interactive {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: 28px;
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 1px 1px 1px 0 var(--glass-highlight-top),
+    inset -1px -1px 1px 0 var(--glass-highlight-bottom),
+    var(--glass-shadow);
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.liquid-glass {
+  padding: 24px;
+}
+
+.neu-card-interactive:hover {
+  background: var(--glass-bg-hover);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 1px 1px 1px 0 var(--glass-highlight-top),
+    inset -1px -1px 1px 0 var(--glass-highlight-bottom),
+    var(--glass-shadow-hover);
+}
+
+.neu-card-interactive:active {
+  transform: scale(0.99);
+}
+
+/* Frosted Modal / Drawer Surface (elevated opacity for crisp form legibility) */
+.neu-modal-glass {
+  background: var(--glass-modal-bg);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 1px 1px 1px 0 var(--glass-highlight-top),
+    inset -1px -1px 1px 0 var(--glass-highlight-bottom),
+    var(--glass-modal-shadow);
+}
+
+/* Compact Glass Surface Tiles */
+.neu-extruded-sm {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 1px 1px 1px 0 var(--glass-highlight-top),
+    inset -1px -1px 1px 0 var(--glass-highlight-bottom),
+    var(--glass-shadow-sm);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Recessed Glass Wells (inner tables, icon medallions, metric strips) */
+.neu-well {
+  background: var(--glass-well-bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--glass-input-shadow);
+}
+
+.neu-well-deep {
+  background: var(--glass-well-deep-bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--glass-input-shadow);
+}
+
+.neu-track {
+  background: var(--glass-well-deep-bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--glass-input-shadow);
+}
+
+/* =========================================================
+   Pill-Shaped Liquid Glass Buttons (.glass-btn & .neu-btn*)
+   ========================================================= */
+@layer components {
+  .glass-btn,
+  .neu-btn,
+  .uiverse-bullfrog-btn {
+    color: var(--text-primary);
+  }
+
+  .glass-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .uiverse-bullfrog-btn {
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.glass-btn,
+.neu-btn,
+.neu-btn-primary,
+.neu-btn-active,
+.neu-btn-danger,
+.uiverse-bullfrog-btn {
+  border-radius: 9999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 1px 1px 1px 0 var(--glass-highlight-top),
+    inset -1px -1px 1px 0 var(--glass-highlight-bottom);
+  cursor: pointer;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+.glass-btn:hover:not(:disabled),
+.neu-btn:hover:not(:disabled),
+.uiverse-bullfrog-btn:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+  color: var(--text-primary);
+}
+
+.glass-btn:active:not(:disabled),
+.neu-btn:active:not(:disabled),
+.neu-btn-primary:active:not(:disabled),
+.neu-btn-active:active:not(:disabled),
+.neu-btn-danger:active:not(:disabled),
+.uiverse-bullfrog-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* High-Contrast Active / Selected State */
+.glass-btn.active,
+.neu-btn-active,
+.uiverse-bullfrog-btn--active {
+  background: var(--glass-active-bg);
+  color: var(--glass-active-fg);
+  border-color: transparent;
+  box-shadow: var(--glass-active-shadow);
+}
+
+.glass-btn.active:hover:not(:disabled),
+.neu-btn-active:hover:not(:disabled),
+.uiverse-bullfrog-btn--active:hover:not(:disabled) {
+  background: var(--glass-active-bg);
+  color: var(--glass-active-fg);
+  opacity: 0.94;
+}
+
+.glass-btn.active *,
+.neu-btn-active *,
+.uiverse-bullfrog-btn--active * {
+  color: inherit;
+}
+
+/* Primary Accent Blue CTA State */
+.glass-btn.accent,
+.neu-btn-primary,
+.uiverse-bullfrog-btn--primary {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: transparent;
+  box-shadow:
+    inset 1px 1px 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 18px var(--brand-glow);
+}
+
+.glass-btn.accent:hover:not(:disabled),
+.neu-btn-primary:hover:not(:disabled),
+.uiverse-bullfrog-btn--primary:hover:not(:disabled) {
+  background: var(--brand-hover);
+  color: var(--on-brand);
+  box-shadow:
+    inset 1px 1px 1px 0 rgba(255, 255, 255, 0.4),
+    0 6px 22px var(--brand-glow);
+}
+
+.glass-btn.accent *,
+.neu-btn-primary *,
+.uiverse-bullfrog-btn--primary * {
+  color: inherit;
+}
+
+/* Danger Red CTA State */
+.neu-btn-danger,
+.uiverse-bullfrog-btn--danger {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow:
+    inset 1px 1px 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 18px var(--accent-glow);
+}
+
+.neu-btn-danger:hover:not(:disabled),
+.uiverse-bullfrog-btn--danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+  color: #ffffff;
+}
+
+.neu-btn-danger *,
+.uiverse-bullfrog-btn--danger * {
+  color: inherit;
+}
+
+.glass-btn:disabled,
+.neu-btn:disabled,
+.neu-btn-primary:disabled,
+.neu-btn-active:disabled,
+.neu-btn-danger:disabled,
+.uiverse-bullfrog-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+/* =========================================================
+   Glass Input Fields (.glass-input & .neu-input*)
+   ========================================================= */
+.glass-input,
+.neu-input {
+  box-sizing: border-box;
+  border-radius: 16px;
+  color: var(--text-primary);
+  background: var(--glass-input-bg);
+  border: 1px solid var(--glass-input-border);
+  box-shadow: var(--glass-input-shadow);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.glass-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+}
+
+.glass-input::placeholder,
+.neu-input::placeholder {
+  color: var(--placeholder);
+}
+
+.glass-input:focus,
+.neu-input:focus {
+  outline: none;
+  background: var(--glass-input-focus-bg);
+  border-color: var(--glass-highlight-top);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.neu-input-active {
+  box-sizing: border-box;
+  border-radius: 16px;
+  color: var(--brand);
+  font-weight: 600;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand);
+  box-shadow: var(--glass-input-shadow);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.neu-input-active:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+/* =========================================================
+   Frosted Chrome — Header, Sidebar, Bottom Navigation Bar
+   ========================================================= */
+.neu-header {
+  background: var(--glass-chrome-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 -1px 0 0 var(--glass-highlight-bottom),
+    0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.neu-sidebar {
+  background: var(--glass-chrome-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border-right: 1px solid var(--glass-border);
+  box-shadow:
+    inset -1px 0 0 0 var(--glass-highlight-bottom),
+    8px 0 28px rgba(0, 0, 0, 0.16);
+}
+
+.neu-bottom-nav {
+  background: var(--glass-chrome-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-top: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight-top),
+    0 -8px 24px rgba(0, 0, 0, 0.18);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-bottom, 0px));
+}
+
+.tg-mini-app .neu-header {
+  padding-top: var(--tg-safe-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes neu-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.neu-float {
+  animation: neu-float 3s ease-in-out infinite;
+}
+
+/* Accessible WCAG Focus Ring */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ambient-bg-color), 0 0 0 4px var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   Bencho — NowPlaying & Focus Morph (Harmonized to Liquid Glass)
+   ========================================================= */
+.snd {
+  --card: var(--glass-bg);
+  --ink: var(--text);
+  --on-ink: var(--on-brand);
+  --ink-3: var(--text-2);
+  --ink-4: var(--text-3);
+  --ink-5: var(--text-3);
+  --ink-rgb: 20, 20, 22;
+  --fill-on: var(--text);
+  --fill-slab: var(--glass-bg);
+  --slab: var(--brand);
+  --on-slab: var(--on-brand);
+  --pane: var(--glass-bg);
+  --pane-edge: var(--glass-border);
+  --surface-3: var(--glass-well-bg);
+  --font-ui: var(--font-sans);
+}
+
+.dark .snd {
+  --ink-rgb: 255, 255, 255;
+  --pane: var(--glass-bg);
+  --surface-3: rgba(0, 0, 0, 0.28);
+}
+
+.snd {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-ui);
+}
+
+.snd-box {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 1px 1px 1px 0 var(--glass-highlight-top),
+    inset -1px -1px 1px 0 var(--glass-highlight-bottom),
+    var(--glass-shadow);
+  overflow: hidden;
+}
+
+.snd-art {
+  position: absolute;
+  background-color: var(--glass-well-deep-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-sm);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: scale 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.snd-say {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.snd-title {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.snd-by {
+  color: var(--ink-4);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.snd-bar {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.snd-rail {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--glass-well-deep-bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.snd-run {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.snd-clock {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ink-4);
+}
+
+.snd-ops {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  translate: -50% -50%;
+}
+
+.snd-op,
+.snd-like {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  position: relative;
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 1px 0 var(--glass-highlight-top),
+    inset -1px -1px 1px 0 var(--glass-highlight-bottom);
+  transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.snd-like {
+  position: absolute;
+}
+
+.snd-op:hover:not(:disabled),
+.snd-like:hover {
+  background: var(--glass-bg-hover);
+}
+
+.snd-like[data-on] {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: transparent;
+  box-shadow: 0 4px 16px var(--brand-glow);
+}
+
+.snd-op:active:not(:disabled),
+.snd-like:active {
+  transform: scale(0.94);
+}
+
+.snd-op:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.snd-op[data-lead] {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: transparent;
+  box-shadow: 0 4px 18px var(--brand-glow);
+}
+
+.snd-like[data-on] .lucide {
+  animation: snd-beat 340ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.snd-op:focus-visible,
+.snd-like:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ambient-bg-color), 0 0 0 4px var(--brand);
+}
+
+.snd-tap {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.snd-box:has(.snd-tap:active) .snd-art {
+  scale: 0.96;
+}
+
+.snd-tap:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ambient-bg-color), 0 0 0 4px var(--brand);
+}
+
+@keyframes snd-beat {
+  0% { scale: 1; }
+  38% { scale: 1.34; }
+  100% { scale: 1; }
+}
+
+/*
+ * From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/honest-stingray-90
+ * MIT License, Copyright (c) andrew-demchenk0 (A)
+ */
+.theme-sunmoon-switch {
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 34px;
+}
+
+.theme-sunmoon-switch .theme-sunmoon-input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.theme-sunmoon-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #73C0FC;
+  transition: 0.4s;
+  border-radius: 30px;
+}
+
+.theme-sunmoon-slider::before {
+  position: absolute;
+  content: "";
+  height: 30px;
+  width: 30px;
+  border-radius: 20px;
+  left: 2px;
+  bottom: 2px;
+  z-index: 2;
+  background-color: #e8e8e8;
+  transition: 0.4s;
+}
+
+.theme-sunmoon-sun svg {
+  position: absolute;
+  top: 6px;
+  left: 36px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  animation: theme-sunmoon-rotate 15s linear infinite;
+}
+
+.theme-sunmoon-moon svg {
+  fill: #73C0FC;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  animation: theme-sunmoon-tilt 5s linear infinite;
+}
+
+@keyframes theme-sunmoon-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes theme-sunmoon-tilt {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.theme-sunmoon-input:checked + .theme-sunmoon-slider {
+  background-color: #183153;
+}
+
+.theme-sunmoon-input:focus + .theme-sunmoon-slider {
+  box-shadow: 0 0 1px #183153;
+}
+
+.theme-sunmoon-input:focus-visible + .theme-sunmoon-slider {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.theme-sunmoon-input:checked + .theme-sunmoon-slider::before {
+  transform: translateX(30px);
+}
+
+/*
+ * From Uiverse.io by Zameerahmad01 - https://uiverse.io/Zameerahmad01/fast-chipmunk-67
+ * MIT License, Copyright (c) wilsondesouza (Wilson Souza), Zameerahmad01 (Zameer Amad)
+ */
+.uiverse-ops-dock {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  row-gap: 0.5rem;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__item {
+  margin: 0 10px;
+  position: relative;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__tooltip {
+  position: absolute;
+  top: 20px;
+  right: calc(100% + 12px);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__item:hover .uiverse-ops-dock__tooltip,
+.uiverse-ops-dock .uiverse-ops-dock__item:focus-within .uiverse-ops-dock__tooltip {
+  opacity: 1;
+  visibility: visible;
+  top: 8px;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__trigger {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #4d4d4d;
+  background-color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  transition: all 0.3s ease-in-out;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__trigger:hover,
+.uiverse-ops-dock .uiverse-ops-dock__trigger:focus-visible {
+  box-shadow: 3px 2px 45px 0px rgb(0 0 0 / 22%);
+  color: #fff;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__trigger svg {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__trigger .uiverse-ops-dock__filled {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: #000;
+  transition: all 0.3s ease-in-out;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__trigger:hover .uiverse-ops-dock__filled,
+.uiverse-ops-dock .uiverse-ops-dock__trigger:focus-visible .uiverse-ops-dock__filled {
+  height: 100%;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__trigger[data-ops-action="integration"] .uiverse-ops-dock__filled,
+.uiverse-ops-dock .uiverse-ops-dock__trigger[data-ops-action="integration"] ~ .uiverse-ops-dock__tooltip {
+  background-color: #0274b3;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__trigger[data-ops-action="pos_uat"] .uiverse-ops-dock__filled,
+.uiverse-ops-dock .uiverse-ops-dock__trigger[data-ops-action="pos_uat"] ~ .uiverse-ops-dock__tooltip {
+  background-color: #24262a;
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__trigger[data-ops-action="vip"] .uiverse-ops-dock__filled,
+.uiverse-ops-dock .uiverse-ops-dock__trigger[data-ops-action="vip"] ~ .uiverse-ops-dock__tooltip {
+  background: linear-gradient(
+    45deg,
+    #405de6,
+    #5b51db,
+    #b33ab4,
+    #c135b4,
+    #e1306c,
+    #fd1f1f
+  );
+}
+
+.uiverse-ops-dock .uiverse-ops-dock__trigger[data-ops-action="export"] .uiverse-ops-dock__filled,
+.uiverse-ops-dock .uiverse-ops-dock__trigger[data-ops-action="export"] ~ .uiverse-ops-dock__tooltip {
+  background-color: #ff0000;
+}
+
